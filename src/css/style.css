@@ -1,0 +1,245 @@
+:root {
+    /* Cores de fundo */
+    --bg-primary: #252422;
+    --bg-secondary: #2e2c2f;
+    --bg-card: #2B2638;
+
+    /* Cores principais */
+    --purple-primary: #8B5CF6;
+    --purple-secondary: #C4B5FD;
+
+    /* Textos */
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1a1;
+
+    /* Outros */
+    --border-color: #3A3448;
+    --danger: #EF4444;
+
+    /* Fontes */
+    --font-primary: 'Inter', sans-serif;
+    --sidebar-width: 250px;
+    --radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px 18px;
+}
+
+.logo {
+    display: flex;
+    gap: 1rem;
+    padding: 10px 12px 35px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu a {
+    color: var(--text-secondary);
+    padding: 12px 15px;
+    border-radius: var(--radius);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.menu a:hover {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.menu a.active {
+    background-color: var(--bg-card);
+    color: var(--purple-secondary);
+}
+
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+
+.topbar {
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 18px;
+    border-radius: var(--radius);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+/* BOTÃO PRINCIPAL */
+
+.btn-primary {
+    background-color: var(--purple-primary);
+    color: #07150C;
+    border: 1px solid var(--purple-primary);
+    margin-top: rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--purple-secondary);
+    border-color: var(--purple-secondary);
+}
+
+
+/* BOTÃO SECUNDÁRIO */
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #2B3831;
+    border-color: var(--purple-primary);
+    color: var(--purple-secondary);
+}
+
+
+/* ESTADO DESABILITADO */
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        padding: 5px 10px 15px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        padding: 9px 12px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+}

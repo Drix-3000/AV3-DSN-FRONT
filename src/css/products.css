@@ -1,0 +1,286 @@
+.products-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.product-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: none;
+}
+
+.product-counter h2 {
+    font-size: 30px;
+    font-weight: 700;
+    display: flex;
+    justify-content: right;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--purple-primary);
+    border-radius: var(--radius);
+    font-size: 23px;
+}
+
+
+/* =========================================
+   2. SEÇÃO DE PRODUTOS
+========================================= */
+
+.products-section {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 25px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   3. CAMPO DE PESQUISA
+========================================= */
+
+.products-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 550px;
+}
+
+.search-input input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 15px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.search-input input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-input input:focus {
+    border-color: var(--purple-primary);
+    box-shadow: 0 0 0 3px var(--purple-primary);
+}
+
+/* =========================================
+   5. TABELA DE PRODUTOS
+========================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.products-table thead {
+    background-color: var(--bg-card);
+}
+
+.products-table th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.products-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.products-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.products-table tbody tr:hover {
+    background-color: rgba(34, 197, 94, 0.04);
+}
+
+.products-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   6. AÇÕES DA TABELA
+========================================= */
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    transition: 0.2s ease;
+}
+
+.action-btn:hover {
+    color: var(--purple-secondary);
+    border-color: var(--purple-primary);
+}
+
+.action-btn.delete:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+
+/* =========================================
+   7. MENSAGENS
+========================================= */
+
+.message {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: var(--radius);
+    font-size: 13px;
+}
+
+.message.success {
+    background-color: rgba(34, 197, 94, 0.10);
+    border: 1px solid var(--purple-primary);
+    color: var(--purple-secondary);
+}
+
+.message.error {
+    background-color: rgba(239, 68, 68, 0.10);
+    border: 1px solid var(--danger);
+    color: #FCA5A5;
+}
+
+
+/* =========================================
+   8. ESTADO VAZIO
+========================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.empty-state h3 {
+    color: var(--text-primary);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   9. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .products-section {
+        padding: 18px;
+    }
+
+    .products-search {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-input {
+        max-width: none;
+    }
+
+    .products-search > .btn-secondary {
+        align-self: flex-start;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .product-counter {
+        max-width: none;
+    }
+
+    .section-header {
+        align-items: flex-start;
+    }
+
+    .search-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-input .btn-primary {
+        width: 100%;
+    }
+
+    .products-table th,
+    .products-table td {
+        padding: 12px 10px;
+    }
+
+}

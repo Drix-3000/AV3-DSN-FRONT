@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard | Armazém</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- MENU LATERAL -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../assets/package_2_24dp_FFFFFF.svg" alt="icon" />
+          <h2>ARMAZÉM</h2>
+        </div>
+
+        <nav class="menu">
+          <a href="#" class="active">Dashboard</a>
+          <a href="./products.html">Produtos</a>
+          <a href="./users.html">Usuários</a>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Bem-vindo ao painel de gerenciamento do armazém.</p>
+          </div>
+        </header>
+
+        <!-- INDICADORES -->
+        <section class="dashboard-overview">
+          <div class="card dashboard-card">
+            <span>Total de produtos</span>
+            <h2 id="dashboard-total-products">--</h2>
+            <p>Produtos cadastrados</p>
+          </div>
+
+          <div class="card dashboard-card">
+            <span>Valor do estoque</span>
+            <h2 id="dashboard-stock-value">--</h2>
+            <p>Valor total dos produtos</p>
+          </div>
+
+          <div class="card dashboard-card">
+            <span>Último cadastro</span>
+            <h2 id="dashboard-latest-product">--</h2>
+            <p>Produto mais recente</p>
+          </div>
+        </section>
+
+        <!-- AÇÕES RÁPIDAS -->
+        <section class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h2>Ações rápidas</h2>
+              <p>Acesse rapidamente as principais funções.</p>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <a href="./product-create.html" class="card quick-action">
+              <h3>Novo produto</h3>
+              <p>Cadastrar um produto no armazém.</p>
+              <span>+ Cadastrar</span>
+            </a>
+
+            <a href="./products.html" class="card quick-action">
+              <h3>Consultar produtos</h3>
+              <p>Visualizar e gerenciar os produtos.</p>
+              <span>Ver produtos →</span>
+            </a>
+
+            <a href="./users.html" class="card quick-action">
+              <h3>Usuários</h3>
+              <p>Gerenciar os usuários do sistema.</p>
+              <span>Ver usuários →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- PRODUTOS RECENTES -->
+        <section class="dashboard-section">
+          <div class="section-header">
+            <div>
+              <h2>Produtos recentes</h2>
+              <p>Últimos produtos cadastrados no armazém.</p>
+            </div>
+
+            <a href="./products.html" class="btn-secondary"> Ver todos </a>
+          </div>
+
+          <div class="table-container">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Produto</th>
+                  <th>Descrição</th>
+                  <th>Preço</th>
+                </tr>
+              </thead>
+
+              <tbody id="dashboard-recent-products">
+                <tr>
+                  <td colspan="4">Os produtos aparecerão aqui.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

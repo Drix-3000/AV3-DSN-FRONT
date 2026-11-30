@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Produtos | Armazém</title>
+
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/products.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../assets/package_2_24dp_FFFFFF.svg" alt="icon" />
+          <h2>ARMAZÉM</h2>
+        </div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Dashboard</a>
+
+          <a href="#" class="active">Produtos</a>
+
+          <a href="./users.html">Usuários</a>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="main-content">
+        <!-- CABEÇALHO -->
+        <header class="topbar">
+          <div>
+            <h1>Produtos</h1>
+
+            <p>Gerencie e consulte os produtos cadastrados no armazém.</p>
+          </div>
+
+          <br />
+
+          <a href="./product-create.html" class="btn-primary">
+            + Novo produto
+          </a>
+        </header>
+
+        <!-- INDICADORES -->
+        <section class="products-overview">
+          <div class="card product-counter">
+            <div class="card-icon">
+              <img
+                src="../assets/deployed_code_24dp_FFFFFF.svg"
+                alt="products"
+              />
+            </div>
+
+            <div>
+              <span>Total de produtos</span>
+
+              <h2 id="total-products">0</h2>
+            </div>
+          </div>
+        </section>
+
+        <!-- LISTAGEM DE PRODUTOS -->
+        <section class="products-section">
+          <div class="section-header">
+            <div>
+              <h2>Todos os produtos</h2>
+
+              <p>Consulte, visualize, edite ou exclua produtos.</p>
+            </div>
+          </div>
+
+          <!-- BUSCA POR ID -->
+          <div class="products-search">
+            <div class="search-input">
+              <input
+                type="number"
+                id="search-id"
+                placeholder="Digite o ID do produto..."
+                min="1"
+              />
+
+              <button type="button" id="search-button" class="btn-primary">
+                Buscar
+              </button>
+            </div>
+
+            <button type="button" id="clear-search" class="btn-secondary">
+              Limpar busca
+            </button>
+          </div>
+
+          <!-- MENSAGENS -->
+          <div id="products-message" class="message" hidden></div>
+
+          <!-- TABELA -->
+          <div class="table-container">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Descrição</th>
+                  <th>Preço</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="products-list">
+                <!-- Produtos serão carregados pela API -->
+              </tbody>
+            </table>
+
+            <div id="empty-state" class="empty-state" hidden>
+              <h3>Nenhum produto encontrado</h3>
+
+              <p>
+                Não existem produtos cadastrados ou correspondentes à busca.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js"></script>
+    <script src="../js/products.js"></script>
+  </body>
+</html>

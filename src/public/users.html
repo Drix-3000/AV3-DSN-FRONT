@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Usuários | Armazém</title>
+
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/users.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../assets/package_2_24dp_FFFFFF.svg" alt="icon" />
+          <h2>ARMAZÉM</h2>
+        </div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Dashboard</a>
+
+          <a href="./products.html">Produtos</a>
+
+          <a href="#" class="active">Usuários</a>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="main-content">
+        <!-- CABEÇALHO -->
+        <header class="topbar">
+          <div>
+            <h1>Usuários</h1>
+
+            <p>Gerencie e consulte os usuários cadastrados no armazém.</p>
+          </div>
+
+          <br />
+
+          <a href="./user-create.html" class="btn-primary"> + Novo usuário </a>
+        </header>
+
+        <!-- INDICADORES -->
+        <section class="users-overview">
+          <div class="card user-counter">
+            <div class="card-icon">
+              <img src="../assets/person_24dp_FFFFFF.svg" alt="users" />
+            </div>
+
+            <div>
+              <span>Total de usuários</span>
+
+              <h2 id="total-users">0</h2>
+            </div>
+          </div>
+        </section>
+
+        <!-- LISTAGEM DE USUÁRIOS -->
+        <section class="users-section">
+          <div class="section-header">
+            <div>
+              <h2>Todos os usuários</h2>
+
+              <p>Consulte, visualize, edite ou exclua usuários.</p>
+            </div>
+          </div>
+
+          <!-- BUSCA POR NOME OU EMAIL -->
+          <div class="users-search">
+            <div class="search-input">
+              <input
+                type="text"
+                id="search-user"
+                placeholder="Digite o nome ou e-mail do usuário..."
+              />
+
+              <button type="button" id="search-button" class="btn-primary">
+                Buscar
+              </button>
+            </div>
+
+            <button type="button" id="clear-search" class="btn-secondary">
+              Limpar busca
+            </button>
+          </div>
+
+          <!-- MENSAGENS -->
+          <div id="users-message" class="message" hidden></div>
+
+          <!-- TABELA -->
+          <div class="table-container">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>E-mail</th>
+                  <th>Função</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="users-list">
+                <!-- Usuários serão carregados pela API -->
+              </tbody>
+            </table>
+
+            <div id="empty-state" class="empty-state" hidden>
+              <h3>Nenhum usuário encontrado</h3>
+
+              <p>
+                Não existem usuários cadastrados ou correspondentes à busca.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js"></script>
+    <script src="../js/users.js"></script>
+  </body>
+</html>
