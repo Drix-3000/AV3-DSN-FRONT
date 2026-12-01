@@ -1,5 +1,5 @@
 // Back-End URL
-const API_URL = "http://localhost:4000";
+const API_URL = "http://aws_ip:4000";
 
 async function apiRequest(endpoint, options = {}) {
     try {

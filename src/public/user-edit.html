@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Editar Usuário | AV3-DSN</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/user-edit.css" />
+  </head>
+
+  <body>
+    <main class="edit-container">
+      <header class="page-header">
+        <div>
+          <h1>Editar Usuário</h1>
+          <p>Atualize as informações do usuário cadastrado.</p>
+        </div>
+
+        <a href="users.html" class="btn-back"> Voltar </a>
+      </header>
+
+      <section class="edit-card">
+        <div class="card-header">
+          <h2>Informações do Usuário</h2>
+          <p>Altere os dados abaixo.</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="user-edit-form">
+          <div class="form-group">
+            <label for="user-id">ID do Usuário</label>
+
+            <input type="text" id="user-id" disabled />
+          </div>
+
+          <div class="form-group">
+            <label for="name">Nome completo</label>
+
+            <input
+              type="text"
+              id="name"
+              placeholder="Digite o nome do usuário"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Digite o e-mail"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="user-function">Função</label>
+
+            <select id="user-function" required>
+              <option value="">Selecione uma função</option>
+              <option value="admin">Administrador</option>
+              <option value="user">Usuário</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <a href="users.html" class="btn-cancel"> Cancelar </a>
+
+            <button type="submit" id="save-button">Salvar Alterações</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="../api.js" defer></script>
+    <script src="../js/user-edit.js" defer></script>
+  </body>
+</html>

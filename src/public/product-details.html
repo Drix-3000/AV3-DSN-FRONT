@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Detalhes do produto | Armazém</title>
+
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/product-details.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../assets/package_2_24dp_FFFFFF.svg" alt="Logo" />
+          <h2>ARMAZÉM</h2>
+        </div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Dashboard</a>
+          <a href="./products.html" class="active">Produtos</a>
+          <a href="./users.html">Usuários</a>
+        </nav>
+      </aside>
+
+      <!-- Conteúdo principal -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Detalhes do produto</h1>
+            <p>Visualize todas as informações do produto cadastrado.</p>
+          </div>
+
+          <br />
+
+          <a href="./products.html" class="btn-secondary"> Voltar </a>
+        </header>
+
+        <!-- Informações do produto -->
+        <section class="product-details-section">
+          <div class="details-header">
+            <div>
+              <h2>Informações gerais</h2>
+              <p>Dados registrados no sistema.</p>
+            </div>
+
+            <span class="product-id" id="product-id"> ID: -- </span>
+          </div>
+
+          <div id="product-message" class="message" hidden></div>
+
+          <div id="product-content" hidden>
+            <div class="detail-group">
+              <span class="detail-label">Nome do produto</span>
+              <h3 id="product-name">--</h3>
+            </div>
+
+            <div class="detail-group">
+              <span class="detail-label">Descrição</span>
+              <p id="product-description">--</p>
+            </div>
+
+            <div class="detail-group price-group">
+              <span class="detail-label">Preço</span>
+              <h2 id="product-price">--</h2>
+            </div>
+
+            <div class="details-actions">
+              <a href="./products.html" class="btn-secondary">
+                Voltar para produtos
+              </a>
+
+              <a href="#" id="edit-product" class="btn-primary">
+                Editar produto
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../api.js"></script>
+    <script src="../js/product-details.js"></script>
+  </body>
+</html>

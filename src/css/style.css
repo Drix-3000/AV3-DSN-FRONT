@@ -186,9 +186,8 @@ button {
 }
 
 .btn-secondary:hover {
-    background-color: #2B3831;
     border-color: var(--purple-primary);
-    color: var(--purple-secondary);
+    color: var(--purple-primary);
 }
 
 

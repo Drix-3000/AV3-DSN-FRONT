@@ -20,7 +20,7 @@
 }
 
 .dashboard-card h2 {
-    color: var(--purple-secondary);
+    color: var(--text-primary);
     font-size: 27px;
     font-weight: 700;
 }

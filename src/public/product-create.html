@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Novo produto | Armazém</title>
+
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/product-form.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../assets/package_2_24dp_FFFFFF.svg" alt="icon" />
+          <h2>ARMAZÉM</h2>
+        </div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Dashboard</a>
+          <a href="./products.html" class="active">Produtos</a>
+          <a href="./users.html">Usuários</a>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="main-content">
+        <!-- CABEÇALHO -->
+        <header class="topbar">
+          <div>
+            <h1>Novo produto</h1>
+            <p>Cadastre um novo produto no armazém.</p>
+          </div>
+
+          <br>
+          
+          <a href="./products.html" class="btn-secondary"> Voltar </a>
+        </header>
+
+        <!-- FORMULÁRIO -->
+        <section class="product-form-section">
+          <div class="section-header">
+            <div>
+              <h2>Informações do produto</h2>
+              <p>Preencha os dados para realizar o cadastro.</p>
+            </div>
+          </div>
+
+          <form id="product-form">
+            <!-- NOME -->
+            <div class="form-group">
+              <label for="product-name">Nome do produto</label>
+
+              <input
+                type="text"
+                id="product-name"
+                name="name"
+                placeholder="Ex: Teclado mecânico"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <!-- DESCRIÇÃO -->
+            <div class="form-group">
+              <label for="product-description">Descrição</label>
+
+              <textarea
+                id="product-description"
+                name="description"
+                placeholder="Descreva as características do produto..."
+                rows="5"
+              ></textarea>
+            </div>
+
+            <!-- PREÇO -->
+            <div class="form-group">
+              <label for="product-price">Preço (R$)</label>
+
+              <input
+                type="number"
+                id="product-price"
+                name="price"
+                placeholder="0,00"
+                min="0"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <!-- MENSAGEM -->
+            <div id="product-message" class="message" hidden></div>
+
+            <!-- BOTÕES -->
+            <div class="form-actions">
+              <a href="./products.html" class="btn-secondary"> Cancelar </a>
+
+              <button type="submit" class="btn-primary">
+                Cadastrar produto
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="../api.js"></script>
+    <script src="../js/product-create.js"></script>
+  </body>
+</html>

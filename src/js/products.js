@@ -1,10 +1,3 @@
-
-/* =================================
-   PRODUCTS.JS
-   Gerenciamento da página de produtos
-================================= */
-
-// Elementos da página
 const productsList = document.getElementById("products-list");
 const totalProducts = document.getElementById("total-products");
 const searchInput = document.getElementById("search-id");
@@ -15,38 +8,35 @@ const emptyState = document.getElementById("empty-state");
 
 // Carrega todos os produtos
 async function loadProducts() {
-    try {
-        showMessage("", "");
+  try {
+    showMessage("", "");
 
-        const products = await api.get("/products");
+    const products = await api.get("/products");
 
-        totalProducts.textContent = products.length;
+    totalProducts.textContent = products.length;
 
-        renderProducts(products);
-
-    } catch (error) {
-        showMessage("Erro ao carregar os produtos.", "error");
-        console.error(error);
-    }
+    renderProducts(products);
+  } catch (error) {
+    showMessage("Erro ao carregar os produtos.", "error");
+    console.error(error);
+  }
 }
 
 // Exibe os produtos na tabela
 function renderProducts(products) {
+  productsList.innerHTML = "";
 
-    productsList.innerHTML = "";
+  if (!products || products.length === 0) {
+    emptyState.hidden = false;
+    return;
+  }
 
-    if (!products || products.length === 0) {
-        emptyState.hidden = false;
-        return;
-    }
+  emptyState.hidden = true;
 
-    emptyState.hidden = true;
+  products.forEach((product) => {
+    const row = document.createElement("tr");
 
-    products.forEach(product => {
-
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
+    row.innerHTML = `
             <td>${product.id}</td>
             <td>${escapeHTML(product.name)}</td>
             <td>${escapeHTML(product.description || "-")}</td>
@@ -78,100 +68,105 @@ function renderProducts(products) {
             </td>
         `;
 
-        productsList.appendChild(row);
-    });
+    productsList.appendChild(row);
+  });
 }
 
 // Pesquisa produto pelo ID
 async function searchProduct() {
+  const id = searchInput.value.trim();
 
-    const id = searchInput.value.trim();
+  if (!id) {
+    showMessage("Digite um ID para pesquisar.", "error");
+    return;
+  }
 
-    if (!id) {
-        showMessage("Digite um ID para pesquisar.", "error");
-        return;
-    }
+  if (!/^[1-9]\d*$/.test(id)) {
+    showMessage("Digite um ID válido.", "error");
+    return;
+  }
 
-    if (!/^[1-9]\d*$/.test(id)) {
-        showMessage("Digite um ID válido.", "error");
-        return;
-    }
+  try {
+    const product = await api.get(`/products/${id}`);
 
-    try {
-        const product = await api.get(`/products/${id}`);
+    totalProducts.textContent = "1";
+    renderProducts([product]);
 
-        totalProducts.textContent = "1";
-        renderProducts([product]);
-
-        showMessage("Produto encontrado!", "success");
-
-    } catch (error) {
-        totalProducts.textContent = "0";
-        renderProducts([]);
-        showMessage("Produto não encontrado.", "error");
-    }
+    showMessage("Produto encontrado!", "success");
+  } catch (error) {
+    totalProducts.textContent = "0";
+    renderProducts([]);
+    showMessage("Produto não encontrado.", "error");
+  }
 }
 
 // Limpa a pesquisa
 function clearSearch() {
-    searchInput.value = "";
-    loadProducts();
+  searchInput.value = "";
+  loadProducts();
 }
 
 // Exclui um produto
 async function deleteProduct(id) {
+  const confirmed = confirm(`Tem certeza que deseja excluir o produto ${id}?`);
 
-    const confirmed = confirm(
-        `Tem certeza que deseja excluir o produto ${id}?`
-    );
+  if (!confirmed) return;
 
-    if (!confirmed) return;
+  try {
+    await api.remove(`/products/${id}`);
 
-    try {
-        await api.remove(`/products/${id}`);
+    showMessage("Produto excluído com sucesso!", "success");
 
-        showMessage("Produto excluído com sucesso!", "success");
-
-        loadProducts();
-
-    } catch (error) {
-        showMessage("Erro ao excluir o produto.", "error");
-        console.error(error);
-    }
+    loadProducts();
+  } catch (error) {
+    showMessage("Erro ao excluir o produto.", "error");
+    console.error(error);
+  }
 }
 
 // Exibe mensagens na página
 function showMessage(message, type) {
+  productsMessage.textContent = message;
+  productsMessage.className = "message";
 
-    productsMessage.textContent = message;
-    productsMessage.className = "message";
+  if (type) {
+    productsMessage.classList.add(type);
+  }
 
-    if (type) {
-        productsMessage.classList.add(type);
-    }
-
-    productsMessage.hidden = !message;
+  productsMessage.hidden = !message;
 }
 
 // Evita inserir HTML vindo dos dados do produto
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
+  return String(value).replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
-        "'": "&#039;"
-    })[character]);
+        "'": "&#039;",
+      })[character],
+  );
+}
+
+// Formata valores para Real brasileiro
+function formatCurrency(value) {
+  return Number(value || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
 }
 
 // Eventos dos botões
 searchButton.addEventListener("click", searchProduct);
 clearSearchButton.addEventListener("click", clearSearch);
 
-searchInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        searchProduct();
-    }
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    searchProduct();
+  }
 });
 
 // Carrega os produtos quando a página abre

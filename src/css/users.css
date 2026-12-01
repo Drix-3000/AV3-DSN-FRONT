@@ -164,36 +164,61 @@
 /* =========================================
    5. AÇÕES DA TABELA
 ========================================= */
-
 .user-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
 }
 
 .action-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+
+    min-width: 55px;
+    height: 32px;
+    padding: 0 10px;
+
+    border: 1px solid var(--border-color);
     border-radius: 7px;
+
     background-color: var(--bg-card);
     color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-    transition: 0.2s ease;
+
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+
+    text-decoration: none;
+    white-space: nowrap;
+
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.action-btn:hover {
+.action-btn:not(.delete):hover {
     color: var(--purple-secondary);
+    background-color: rgba(139, 92, 246, 0.12);
     border-color: var(--purple-primary);
 }
 
-.action-btn.delete:hover {
-    color: var(--danger);
-    border-color: var(--danger);
+.action-btn.delete {
+    color: #F87171;
 }
+
+.action-btn.delete:hover {
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: #EF4444;
+}
+
+.action-btn:active {
+    transform: scale(0.96);
+}
+
 
 
 /* =========================================
